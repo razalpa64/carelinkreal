@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+ 
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.MedicalRecordController"
+      spacing="20.0" style="-fx-padding: 30px; -fx-background-color: #F8FAFC;" stylesheets="@../css/style.css">
+ 
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="📋 Medical Records &amp; Health History" styleClass="heading-1"/>
+            <Label text="Log diagnoses, prescription sheets, laboratory reports, scans, and doctor consult files." styleClass="subheading"/>
+        </VBox>
+        <Button text="+ Add Medical Record" onAction="#handleNewRecord" styleClass="btn-primary"/>
+    </HBox>
+ 
+    <!-- Filters & Search Bar -->
+    <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="card">
+        <TextField fx:id="searchField" promptText="🔍 Search title, doctor, clinic, or diagnosis..." HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterCombo" promptText="Filter Type" prefWidth="180.0"/>
+        <Button text="Delete" onAction="#handleDelete" styleClass="btn-danger"/>
+    </HBox>
+ 
+    <!-- Split Layout: Table on Top/Left, View & Form on Bottom/Right -->
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+        
+        <!-- Records List Table -->
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <TableView fx:id="recordTable" VBox.vgrow="ALWAYS" prefHeight="350.0">
+                <columns>
+                    <TableColumn fx:id="colTitle" text="Record Title" prefWidth="140.0"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="100.0"/>
+                    <TableColumn fx:id="colDoctor" text="Doctor" prefWidth="100.0"/>
+                    <TableColumn fx:id="colHospital" text="Hospital / Clinic" prefWidth="110.0"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="90.0"/>
+                    <TableColumn fx:id="colAttachment" text="Doc 📎" prefWidth="60.0" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+            
+            <!-- Detail Viewer Card -->
+            <VBox fx:id="detailCard" styleClass="card" spacing="12.0" style="-fx-background-color: #F1F5F9; -fx-border-color: #E2E8F0; -fx-border-radius: 8px;">
+                <Label text="📋 Detailed Medical Summary" styleClass="heading-2"/>
+                <HBox spacing="20.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="DIAGNOSIS" style="-fx-font-size: 11px; -fx-text-fill: #4F46E5; -fx-font-weight: bold;"/>
+                        <Label fx:id="detailDiagnosis" text="Select a record above to view summary" style="-fx-font-size: 14px; -fx-font-weight: bold;" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="TREATMENT / PRESCRIPTION" style="-fx-font-size: 11px; -fx-text-fill: #16A34A; -fx-font-weight: bold;"/>
+                        <Label fx:id="detailTreatment" text="Select a record above to view treatment details" style="-fx-font-size: 14px;" wrapText="true"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="4.0">
+                    <Label text="DESCRIPTION / NOTES" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                    <Label fx:id="detailDescription" text="Record description, symptoms, and doctor check notes appear here." style="-fx-font-size: 13px;" wrapText="true"/>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-padding: 8px 0 0 0;">
+                    <Button fx:id="openAttachmentButton" text="📄 Open Document" onAction="#handleOpenAttachment" styleClass="btn-success" style="-fx-font-size: 12px; -fx-padding: 6px 14px;" visible="false"/>
+                    <Label fx:id="detailAttachmentLabel" text="No document attached" style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- Add/Edit Record Form Card -->
+        <VBox fx:id="formCard" styleClass="card" spacing="14.0" prefWidth="420.0">
+            <Label fx:id="formTitle" text="Log New Record" styleClass="heading-2"/>
+            
+            <VBox spacing="4.0">
+                <Label text="Record Title *" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="titleField" promptText="e.g. Lipitor Prescription, Blood Test"/>
+            </VBox>
+            
+            <HBox spacing="10.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Record Type *" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="typeCombo" promptText="Select type" prefWidth="190.0"/>
+                </VBox>
+                
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Record Date *" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="datePicker" prefWidth="190.0"/>
+                </VBox>
+            </HBox>
+            
+            <HBox spacing="10.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Doctor Name" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="doctorField" promptText="e.g. Dr. Patel"/>
+                </VBox>
+                
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Hospital / Laboratory" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="hospitalField" promptText="e.g. Diagnostics Lab"/>
+                </VBox>
+            </HBox>
+            
+            <VBox spacing="4.0">
+                <Label text="Diagnosis" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="diagnosisField" promptText="e.g. Acute Bronchitis, Type 2 Diabetes"/>
+            </VBox>
+ 
+            <VBox spacing="4.0">
+                <Label text="Treatment / Prescription Details" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="treatmentField" promptText="e.g. Amoxicillin 500mg, Rest for 3 days"/>
+            </VBox>
+            
+            <VBox spacing="4.0">
+                <Label text="Full Description &amp; Lab Notes" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="descriptionField" promptText="Enter test observations, scan summaries, etc." prefRowCount="4" wrapText="true"/>
+            </VBox>
+            
+            <VBox spacing="6.0" style="-fx-background-color: #F8FAFC; -fx-padding: 12px; -fx-background-radius: 8px; -fx-border-color: #E2E8F0; -fx-border-radius: 8px;">
+                <Label text="Attached Document (Photo/PDF)" style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Button text="📎 Choose File" onAction="#handleChooseFile" styleClass="btn-secondary" style="-fx-font-size: 12px; -fx-padding: 6px 12px;"/>
+                    <Label fx:id="attachmentLabel" text="No file selected" style="-fx-text-fill: #64748B; -fx-font-size: 12px;" HBox.hgrow="ALWAYS" wrapText="true"/>
+                    <Button fx:id="removeAttachmentButton" text="❌" onAction="#handleRemoveAttachment" styleClass="btn-danger" style="-fx-font-size: 10px; -fx-padding: 4px 8px;" visible="false"/>
+                </HBox>
+            </VBox>
+            
+            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                <Button text="Clear" onAction="#handleCancelForm" styleClass="btn-secondary"/>
+                <Button fx:id="saveButton" text="Save Record" onAction="#handleSaveRecord" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+        
+    </HBox>
+ 
+</VBox>

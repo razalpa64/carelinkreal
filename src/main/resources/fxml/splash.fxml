@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.VBox?>
+ 
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.SplashController"
+      alignment="CENTER" spacing="20.0" prefWidth="600.0" prefHeight="400.0"
+      style="-fx-background-color: #0F172A; -fx-padding: 40px;" stylesheets="@../css/style.css">
+ 
+    <VBox alignment="CENTER" spacing="10.0" VBox.vgrow="ALWAYS">
+        <!-- Logo Icon -->
+        <Label text="🏥" style="-fx-font-size: 80px;"/>
+        
+        <!-- Application Title -->
+        <Label text="CareLink" style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+        <Label text="Personal Healthcare Workspace" style="-fx-font-size: 14px; -fx-text-fill: #94A3B8;"/>
+    </VBox>
+ 
+    <VBox spacing="10.0" alignment="CENTER" prefWidth="400.0" maxWidth="400.0">
+        <!-- Progress Bar -->
+        <ProgressBar fx:id="progressBar" progress="0.0" prefWidth="400.0" 
+                     style="-fx-accent: #2563EB; -fx-control-inner-background: #1E293B;"/>
+        
+        <!-- Status Text -->
+        <Label fx:id="statusLabel" text="Initializing database connection..." style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+    </VBox>
+    
+    <Label text="© 2026 CareLink Inc. All rights reserved." style="-fx-font-size: 10px; -fx-text-fill: #475569;"/>
+ 
+</VBox>

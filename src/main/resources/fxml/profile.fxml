@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+ 
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.ProfileController"
+      spacing="20.0" style="-fx-padding: 30px; -fx-background-color: #F8FAFC;" stylesheets="@../css/style.css">
+ 
+    <!-- Header row -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="👤 Patient Health Profile" styleClass="heading-1"/>
+            <Label text="Manage your personal background, emergency details, and live vitals telemetry." styleClass="subheading"/>
+        </VBox>
+        <Button fx:id="editSaveButton" text="💾 Save Profile" onAction="#handleEditSaveToggle" styleClass="btn-primary" style="-fx-font-weight: bold;"/>
+    </HBox>
+ 
+    <!-- Two-column content layout -->
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+        <!-- Left Column: Personal info card (60% width) -->
+        <VBox HBox.hgrow="ALWAYS" spacing="20.0" minWidth="550.0">
+            <VBox styleClass="card" spacing="20.0">
+                <HBox spacing="20.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Full Name *" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="fullNameField" promptText="Full legal name"/>
+                    </VBox>
+ 
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Date of Birth" style="-fx-font-weight: bold;"/>
+                        <DatePicker fx:id="dobPicker" promptText="Select birth date" prefWidth="300.0"/>
+                    </VBox>
+                </HBox>
+ 
+                <HBox spacing="20.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Gender" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="genderCombo" promptText="Select gender" prefWidth="300.0"/>
+                    </VBox>
+ 
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Blood Group" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="bloodGroupCombo" promptText="Select blood group" prefWidth="300.0"/>
+                    </VBox>
+ 
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Phone Number" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="phoneField" promptText="e.g. +91 98765 43210"/>
+                    </VBox>
+                </HBox>
+ 
+                <VBox spacing="6.0">
+                    <Label text="Residential Address" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="addressArea" promptText="Full address" prefRowCount="2"/>
+                </VBox>
+ 
+                <HBox spacing="20.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Allergies (Emergency Critical)" style="-fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+                        <TextArea fx:id="allergiesArea" promptText="List any drug, food, or environmental allergies (e.g. Penicillin, Peanuts)" prefRowCount="3"/>
+                    </VBox>
+ 
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Medical Conditions &amp; Chronic Diseases" style="-fx-font-weight: bold; -fx-text-fill: #2563EB;"/>
+                        <TextArea fx:id="conditionsArea" promptText="List any chronic conditions (e.g. Asthma, Diabetes, Hypertension)" prefRowCount="3"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Dedicated Bottom Save Button -->
+                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10px 0 0 0;">
+                    <Button text="💾 Save Profile Changes" onAction="#handleSaveProfile" styleClass="btn-primary" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10px 24px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+ 
+        <!-- Right Column: Vitals tracker column (40% width) -->
+        <VBox spacing="20.0" minWidth="410.0" prefWidth="410.0">
+            <!-- Vitals Form Card -->
+            <VBox styleClass="card" spacing="12.0">
+                <Label text="💓 Log Daily Vitals" styleClass="heading-2"/>
+                <HBox spacing="10.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="BP (mmHg)" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="bpField" promptText="120/80"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Heart Rate" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="hrField" promptText="72 bpm"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="10.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Blood Sugar" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="sugarField" promptText="99 mg/dL"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Weight (kg)" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="weightField" promptText="70.5"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Temp (°C)" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="tempField" promptText="36.5"/>
+                    </VBox>
+                </HBox>
+                <Button text="Log Readings" onAction="#handleLogVitals" styleClass="btn-primary" style="-fx-font-size: 12px; -fx-padding: 8px 16px;"/>
+            </VBox>
+ 
+            <!-- Vitals History Table Card -->
+            <VBox styleClass="card" spacing="12.0" VBox.vgrow="ALWAYS">
+                <Label text="📊 Vitals History" styleClass="heading-2"/>
+                <TableView fx:id="vitalsTable" prefHeight="250.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colVitalsDate" text="Date" prefWidth="110.0"/>
+                        <TableColumn fx:id="colVitalsBP" text="BP" prefWidth="65.0"/>
+                        <TableColumn fx:id="colVitalsHR" text="HR" prefWidth="45.0"/>
+                        <TableColumn fx:id="colVitalsSugar" text="Sugar" prefWidth="55.0"/>
+                        <TableColumn fx:id="colVitalsWeight" text="Weight" prefWidth="50.0"/>
+                        <TableColumn fx:id="colVitalsTemp" text="Temp" prefWidth="45.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </HBox>
+ 
+</VBox>

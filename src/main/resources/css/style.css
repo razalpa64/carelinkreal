@@ -1,0 +1,373 @@
+/* CareLink - Modern Healthcare Management Design System */
+
+.root {
+    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #0F172A;
+}
+
+/* Color Tokens */
+/* Primary: #2563EB, Primary Hover: #1D4ED8 */
+/* Background: #F8FAFC, Surface: #FFFFFF */
+/* Text: #0F172A, Muted Text: #64748B */
+/* Success: #16A34A, Warning: #F59E0B, Danger: #DC2626 */
+
+/* Typography */
+.heading-1 {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-fill: #0F172A;
+}
+
+.heading-2 {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-fill: #1E293B;
+}
+
+.subheading {
+    -fx-font-size: 13px;
+    -fx-fill: #64748B;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    -fx-background-color: #0F172A;
+    -fx-min-width: 240px;
+    -fx-pref-width: 240px;
+    -fx-padding: 20px 10px;
+}
+
+.sidebar-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 0 10px 20px 10px;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12px 16px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #F8FAFC;
+}
+
+.sidebar-button.active {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+}
+
+.sidebar-button-emergency {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.sidebar-button-emergency:hover {
+    -fx-background-color: #B91C1C;
+}
+
+/* Cards & Surface Containers */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.04), 10, 0, 0, 4);
+    -fx-padding: 20px;
+}
+
+.card-stat {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 8, 0, 0, 2);
+    -fx-padding: 16px;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-fill: #2563EB;
+}
+
+.stat-label {
+    -fx-font-size: 13px;
+    -fx-fill: #64748B;
+}
+
+/* Input Controls & Forms */
+.text-input, .combo-box, .date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 14px;
+}
+
+.text-input:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5px;
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.btn-secondary {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #334155;
+    -fx-font-weight: 600;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.btn-danger {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.btn-success {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #15803D;
+}
+
+/* Table View Styling */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F1F5F9;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F1F5F9;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 45px;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-cell {
+    -fx-text-fill: #0F172A;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.table-row-cell:selected .table-cell,
+.table-cell:selected {
+    -fx-text-fill: #0F172A !important;
+}
+
+.table-row-cell:selected .text,
+.table-cell:selected .text {
+    -fx-fill: #0F172A !important;
+}
+
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #BFDBFE;
+}
+
+.table-row-cell:filled:selected:hover .table-cell {
+    -fx-text-fill: #0F172A;
+}
+
+.table-row-cell:filled:selected:hover .text {
+    -fx-fill: #0F172A;
+}
+
+/* ListView Selection & High-Contrast Styling */
+.list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #0F172A;
+    -fx-padding: 10px 14px;
+    -fx-font-size: 14px;
+}
+
+.list-cell:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #0F172A;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.list-view .list-cell:selected .text {
+    -fx-fill: #FFFFFF;
+}
+
+/* ComboBox Internal Cell Fix */
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0F172A;
+    -fx-padding: 0px 4px;
+}
+
+.combo-box .list-cell:selected {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0F172A;
+}
+
+/* Status Badges */
+.badge-success {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 12px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.badge-warning {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 12px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.badge-danger {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 12px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.badge-info {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1E40AF;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 12px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+ 
+/* Premium Micro-Animations & Glow Effects */
+.btn-primary:hover, .btn-secondary:hover, .btn-danger:hover, .btn-success:hover, .sidebar-button:hover, .sidebar-button-emergency:hover {
+    -fx-scale-x: 1.025;
+    -fx-scale-y: 1.025;
+}
+ 
+.btn-primary:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.35), 10, 0, 0, 4);
+}
+ 
+.btn-success:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(22, 163, 74, 0.35), 10, 0, 0, 4);
+}
+ 
+.btn-danger:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(220, 38, 38, 0.35), 10, 0, 0, 4);
+}
+ 
+.btn-secondary:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(148, 163, 184, 0.25), 8, 0, 0, 3);
+}
+ 
+.btn-primary, .btn-secondary, .btn-danger, .btn-success, .sidebar-button, .sidebar-button-emergency {
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+}
+
+ 
+/* Disabled Inputs High-Contrast Styling */
+.text-input:disabled,
+.combo-box:disabled,
+.date-picker:disabled,
+.combo-box:disabled .label,
+.combo-box:disabled .list-cell,
+.date-picker:disabled .text-field {
+    -fx-opacity: 1.0;
+    -fx-text-fill: #0F172A;
+    -fx-text-inner-color: #0F172A;
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #CBD5E1;
+}
+
+ 
+/* Hospital Finder Styles */
+.hospital-card {
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+}
+.hospital-card:hover {
+    -fx-border-color: #BFDBFE;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.08), 12, 0, 0, 4);
+}

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+ 
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.QRController"
+      spacing="20.0" style="-fx-padding: 30px; -fx-background-color: #F8FAFC;" stylesheets="@../css/style.css">
+ 
+    <VBox spacing="4.0">
+        <Label text="📱 QR Health ID &amp; Privacy Matrix" styleClass="heading-1"/>
+        <Label text="Toggle profile visibility settings, regenerate your unique token, and load emergency details." styleClass="subheading"/>
+    </VBox>
+ 
+    <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+        
+        <!-- Left Side: My QR Code & Privacy Matrix (Patient View) -->
+        <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="My Secure Health QR Code" styleClass="heading-2"/>
+            
+            <HBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #F8FAFC; -fx-padding: 16px; -fx-background-radius: 8px;">
+                <VBox alignment="CENTER" spacing="10.0">
+                    <ImageView fx:id="qrImageView" fitHeight="180.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true"/>
+                    <Label fx:id="tokenLabel" text="Token: Loading..." style="-fx-font-weight: bold; -fx-font-family: monospace; -fx-font-size: 14px;"/>
+                    <Button text="🔄 Regenerate Token" onAction="#handleRegenerateToken" styleClass="btn-primary" style="-fx-font-size: 12px; -fx-padding: 8px 16px;"/>
+                </VBox>
+            </HBox>
+ 
+            <Label text="Privacy Control Matrix" style="-fx-font-weight: bold;"/>
+            <VBox spacing="8.0">
+                <CheckBox fx:id="nameCheck" text="Show Full Name in Emergency View" selected="true"/>
+                <CheckBox fx:id="bloodCheck" text="Show Blood Group in Emergency View" selected="true"/>
+                <CheckBox fx:id="allergiesCheck" text="Show Critical Allergies in Emergency View" selected="true"/>
+                <CheckBox fx:id="conditionsCheck" text="Show Chronic Medical Conditions in Emergency View" selected="true"/>
+                <CheckBox fx:id="contactsCheck" text="Show Emergency Contacts List in Emergency View" selected="true"/>
+                <CheckBox fx:id="medicinesCheck" text="Show Current Active Medicines in Emergency View" selected="true"/>
+                <CheckBox fx:id="historyCheck" text="Show Medical History List in Emergency View" selected="true"/>
+                <CheckBox fx:id="notesCheck" text="Show Consultation Doctor Notes (Sensitive)" selected="false"/>
+            </VBox>
+            
+            <Button text="Save Privacy Settings" onAction="#handleSavePrivacy" styleClass="btn-success" prefWidth="300.0"/>
+        </VBox>
+ 
+        <!-- Right Side: Paramedic Loader & Resolved Profile View -->
+        <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS" style="-fx-border-color: #DC2626; -fx-border-width: 1.5px; -fx-border-radius: 12px;">
+            <Label text="🚨 First Responder Emergency Profile Viewer" styleClass="heading-2" style="-fx-text-fill: #DC2626;"/>
+            <Label text="In emergency situations, paramedics scan this QR code or type the token ID directly below to access vital information." styleClass="subheading"/>
+            
+            <!-- Token Scan/Input Box -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <TextField fx:id="searchTokenField" promptText="Enter secure token (e.g. CARELINK-8F42A91-X7K29)" HBox.hgrow="ALWAYS"/>
+                <Button text="Load Profile" onAction="#handleLoadProfile" styleClass="btn-danger"/>
+            </HBox>
+            
+            <!-- Scrollable Emergency Profile Viewer -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <VBox fx:id="emergencyViewBox" spacing="14.0" visible="false">
+                    <!-- Red Header -->
+                    <VBox style="-fx-background-color: #FEF2F2; -fx-background-radius: 8px; -fx-padding: 16px; -fx-border-color: #FCA5A5; -fx-border-width: 1px; -fx-border-radius: 8px;">
+                        <Label text="🚨 EMERGENCY MEDICAL INFORMATION" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #991B1B;"/>
+                        <Label fx:id="resolvedTokenLabel" text="Verified Token: CARELINK-XXXX" styleClass="subheading" style="-fx-text-fill: #7F1D1D;"/>
+                    </VBox>
+                    
+                    <!-- Blood Group & Allergies -->
+                    <HBox spacing="16.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 12px;">
+                            <Label text="Patient Name" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                            <Label fx:id="resolvedName" text="Rahul Kumar" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4.0" prefWidth="150.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 12px;">
+                            <Label text="Blood Group" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                            <Label fx:id="resolvedBlood" text="O+" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Critical Allergies -->
+                    <VBox spacing="4.0" style="-fx-background-color: #FEF2F2; -fx-border-color: #FCA5A5; -fx-border-radius: 8px; -fx-padding: 12px;">
+                        <Label text="🚨 EMERGENCY CRITICAL ALLERGIES" style="-fx-font-size: 11px; -fx-text-fill: #991B1B; -fx-font-weight: bold;"/>
+                        <Label fx:id="resolvedAllergies" text="Penicillin, Dust Mites" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #B91C1C;" wrapText="true"/>
+                    </VBox>
+ 
+                    <!-- Medical Conditions -->
+                    <VBox spacing="4.0" style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 8px; -fx-padding: 12px;">
+                        <Label text="Chronic Diseases &amp; Conditions" style="-fx-font-size: 11px; -fx-text-fill: #1E40AF; -fx-font-weight: bold;"/>
+                        <Label fx:id="resolvedConditions" text="Mild Asthma, Hypertension" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1E3A8A;" wrapText="true"/>
+                    </VBox>
+                    
+                    <!-- Emergency Contacts List -->
+                    <VBox spacing="6.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 12px;">
+                        <Label text="Emergency Contacts" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                        <Label fx:id="resolvedContacts" text="No emergency contacts found." style="-fx-font-size: 13px;" wrapText="true"/>
+                    </VBox>
+                    
+                    <!-- Active Medications -->
+                    <VBox spacing="6.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 12px;">
+                        <Label text="Active Medications" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                        <Label fx:id="resolvedMedicines" text="No active medications found." style="-fx-font-size: 13px;" wrapText="true"/>
+                    </VBox>
+                    
+                    <!-- Medical Records History Summary -->
+                    <VBox spacing="6.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-padding: 12px;">
+                        <Label text="Clinical History &amp; Diagnostics" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                        <Label fx:id="resolvedHistory" text="No history items." style="-fx-font-size: 13px;" wrapText="true"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+        
+    </HBox>
+ 
+</VBox>

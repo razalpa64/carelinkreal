@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.MedicineController"
+      spacing="20.0" style="-fx-padding: 30px; -fx-background-color: #F8FAFC;" stylesheets="@../css/style.css">
+
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="💊 Medicine Inventory &amp; Dosing Schedules" styleClass="heading-1"/>
+            <Label text="Track active medicines, dosing schedules, refill thresholds, and adherence." styleClass="subheading"/>
+        </VBox>
+        <Button text="+ Add Medicine" onAction="#handleNewMedicine" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Filters & Search Bar -->
+    <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="card">
+        <TextField fx:id="searchField" promptText="🔍 Search medicine name or instructions..." HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterCombo" promptText="Filter Status" prefWidth="180.0"/>
+        <Button text="Refill Stock (+10)" onAction="#handleRefillStock" styleClass="btn-success"/>
+        <Button text="Delete" onAction="#handleDeleteMedicine" styleClass="btn-danger"/>
+    </HBox>
+
+    <!-- Table View -->
+    <TableView fx:id="medicineTable" prefHeight="260.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName" text="Medicine Name" prefWidth="150.0"/>
+            <TableColumn fx:id="colDosage" text="Dosage (Opt)" prefWidth="90.0"/>
+            <TableColumn fx:id="colFrequency" text="Frequency" prefWidth="110.0"/>
+            <TableColumn fx:id="colInstructions" text="Food Timing &amp; Notes" prefWidth="200.0"/>
+            <TableColumn fx:id="colQuantity" text="Quantity (Stock)" prefWidth="110.0"/>
+            <TableColumn fx:id="colStatus" text="Stock Status" prefWidth="110.0"/>
+            <TableColumn fx:id="colStartDate" text="Start Date" prefWidth="100.0"/>
+            <TableColumn fx:id="colEndDate" text="End Date" prefWidth="100.0"/>
+        </columns>
+    </TableView>
+
+    <!-- Add/Edit Medicine Form Card -->
+    <VBox fx:id="formCard" styleClass="card" spacing="16.0">
+        <Label fx:id="formTitle" text="Add New Medicine" styleClass="heading-2"/>
+
+        <HBox spacing="16.0">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Medicine Name *" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="nameField" promptText="e.g. Paracetamol"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Dosage (Optional)" style="-fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                <TextField fx:id="dosageField" promptText="e.g. 500 mg (Optional)"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Dosing Frequency *" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="frequencyCombo" promptText="Select frequency" prefWidth="200.0"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="16.0">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Exact Reminder Time (e.g. 2:00 PM) *" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="timeField" promptText="e.g. 2:00 PM or 14:00"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Food Relation *" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="foodRelationCombo" promptText="Select food relation" prefWidth="220.0"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Start Date *" style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="startDatePicker" prefWidth="200.0"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="End Date" style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="endDatePicker" prefWidth="200.0"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="16.0">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Current Stock Quantity" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="quantityField" promptText="e.g. 30"/>
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Refill Alert Threshold" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="thresholdField" promptText="e.g. 5"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="6.0">
+            <Label text="Additional Intake Instructions &amp; Water Notes" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="instructionsField" promptText="e.g. Take with warm water, avoid milk, dissolve in water"/>
+        </VBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <CheckBox fx:id="reminderCheckBox" text="Enable Background Dosing Popup Reminders" selected="true"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="Cancel" onAction="#handleCancelForm" styleClass="btn-secondary"/>
+            <Button fx:id="saveButton" text="Save Medicine" onAction="#handleSaveMedicine" styleClass="btn-primary"/>
+        </HBox>
+    </VBox>
+
+</VBox>

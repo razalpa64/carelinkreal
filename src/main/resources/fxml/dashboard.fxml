@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.carelink.controller.DashboardController"
+            prefHeight="720.0" prefWidth="1100.0" stylesheets="@../css/style.css">
+
+    <!-- Persistent Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="10.0">
+            <Label text="CareLink" styleClass="sidebar-title"/>
+            <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                <Button text="🏠 Dashboard" fx:id="navDashboard" onAction="#showDashboard" styleClass="sidebar-button, active" prefWidth="220.0"/>
+                <Button text="👤 Profile" fx:id="navProfile" onAction="#showProfile" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="💊 Medicines" fx:id="navMedicines" onAction="#showMedicines" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="🩺 Checkups" fx:id="navCheckups" onAction="#showCheckups" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="📋 Records" fx:id="navRecords" onAction="#showRecords" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="🏥 Find Hospital" fx:id="navHospitals" onAction="#showHospitals" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="🚨 Emergency" fx:id="navEmergency" onAction="#showEmergency" styleClass="sidebar-button-emergency" prefWidth="220.0"/>
+                <Button text="📱 QR Health" fx:id="navQR" onAction="#showQR" styleClass="sidebar-button" prefWidth="220.0"/>
+                <Button text="⚙ Settings" fx:id="navSettings" onAction="#showSettings" styleClass="sidebar-button" prefWidth="220.0"/>
+            </VBox>
+            <Button text="🚪 Logout" onAction="#handleLogout" styleClass="btn-secondary" prefWidth="220.0"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content Container -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F8FAFC; -fx-background: #F8FAFC;">
+            <VBox fx:id="mainContent" spacing="24.0" style="-fx-padding: 30px;">
+                <!-- Header Banner -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label fx:id="welcomeLabel" text="Welcome, Patient" styleClass="heading-1"/>
+                        <Label text="Here's your health &amp; medicine overview today." styleClass="subheading"/>
+                    </VBox>
+                    <Button text="🚨 EMERGENCY PROFILE" onAction="#showEmergency" styleClass="btn-danger" style="-fx-font-size: 14px; -fx-padding: 12px 20px;"/>
+                    <Button text="📱 MY QR ID" onAction="#showQR" styleClass="btn-primary" style="-fx-font-size: 14px; -fx-padding: 12px 20px;"/>
+                </HBox>
+
+                <!-- Stat Metrics Cards -->
+                <HBox spacing="20.0">
+                    <VBox styleClass="card-stat" HBox.hgrow="ALWAYS">
+                        <Label text="Active Medicines" styleClass="stat-label"/>
+                        <Label fx:id="medicinesCountLabel" text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <VBox styleClass="card-stat" HBox.hgrow="ALWAYS">
+                        <Label text="Upcoming Checkups" styleClass="stat-label"/>
+                        <Label fx:id="checkupsCountLabel" text="0" styleClass="stat-value" style="-fx-fill: #D97706;"/>
+                    </VBox>
+
+                    <VBox styleClass="card-stat" HBox.hgrow="ALWAYS">
+                        <Label text="Medical Records" styleClass="stat-label"/>
+                        <Label fx:id="recordsCountLabel" text="0" styleClass="stat-value" style="-fx-fill: #4F46E5;"/>
+                    </VBox>
+
+                    <VBox styleClass="card-stat" HBox.hgrow="ALWAYS">
+                        <Label text="Today's Adherence" styleClass="stat-label"/>
+                        <Label fx:id="adherenceLabel" text="100%" styleClass="stat-value" style="-fx-fill: #16A34A;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Mid Row: Next Medicine & Upcoming Checkup -->
+                <HBox spacing="20.0">
+                    <!-- Next Medicine Card -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12.0">
+                        <Label text="💊 Next Medicine Dose" styleClass="heading-2"/>
+                        <VBox fx:id="nextMedicineContainer" spacing="6.0">
+                            <Label fx:id="nextMedicineName" text="No pending medicines today" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <Label fx:id="nextMedicineTime" text="All doses completed" styleClass="subheading"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Next Appointment Card -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12.0">
+                        <Label text="🩺 Next Checkup" styleClass="heading-2"/>
+                        <VBox fx:id="nextAppointmentContainer" spacing="6.0">
+                            <Label fx:id="nextDoctorName" text="No upcoming appointments" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <Label fx:id="nextAppointmentDetails" text="Schedule a checkup anytime" styleClass="subheading"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Bottom Row: Daily Tip & Quick Actions -->
+                <HBox spacing="20.0">
+                    <!-- Daily Health Tip Card -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12.0" style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 12px;" prefWidth="480.0">
+                        <Label text="💡 Daily Health Tip" styleClass="heading-2" style="-fx-text-fill: #1E40AF;"/>
+                        <Label fx:id="dailyTipLabel" text="Loading tip of the day..." style="-fx-font-size: 14px; -fx-text-fill: #1E3A8A;" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Quick Actions Card -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12.0" prefWidth="480.0">
+                        <Label text="⚡ Quick Shortcuts" styleClass="heading-2"/>
+                        <HBox spacing="10.0" alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+                            <Button text="💓 Vitals Log" onAction="#handleQuickLogVitals" styleClass="btn-primary" style="-fx-font-size: 12px; -fx-padding: 8px 14px;"/>
+                            <Button text="💊 Medicines" onAction="#handleQuickAddMedicine" styleClass="btn-success" style="-fx-font-size: 12px; -fx-padding: 8px 14px;"/>
+                            <Button text="🩺 Checkups" onAction="#handleQuickScheduleCheckup" styleClass="btn-secondary" style="-fx-font-size: 12px; -fx-padding: 8px 14px;"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Low Stock Alert Banner -->
+                <VBox fx:id="lowStockBanner" styleClass="card" style="-fx-background-color: #FEF2F2; -fx-border-color: #FCA5A5; -fx-border-radius: 12px;" spacing="10.0" visible="false">
+                    <Label text="⚠️ Low Stock Alert" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #991B1B;"/>
+                    <Label fx:id="lowStockDetails" text="Some medicines require refilling." style="-fx-text-fill: #7F1D1D;"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

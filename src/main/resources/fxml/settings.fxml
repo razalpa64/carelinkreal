@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+ 
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.carelink.controller.SettingsController"
+      spacing="24.0" style="-fx-padding: 30px; -fx-background-color: #F8FAFC;" stylesheets="@../css/style.css">
+ 
+    <VBox spacing="4.0">
+        <Label text="⚙ Settings &amp; Configuration" styleClass="heading-1"/>
+        <Label text="Update security credentials, configure notifications, and check service connection status." styleClass="subheading"/>
+    </VBox>
+ 
+    <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+        
+        <!-- Left Column: Security Settings Card -->
+        <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="🔒 Update Security Password" styleClass="heading-2"/>
+            <Label text="Ensure your password is at least 6 characters. You will need to confirm your old password to authorize." styleClass="subheading"/>
+            
+            <VBox spacing="6.0">
+                <Label text="Current Password *" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="currentPasswordField" promptText="Enter your current password"/>
+            </VBox>
+            
+            <VBox spacing="6.0">
+                <Label text="New Password *" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="newPasswordField" promptText="Enter new password (min. 6 chars)"/>
+            </VBox>
+            
+            <VBox spacing="6.0">
+                <Label text="Confirm New Password *" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="Confirm new password"/>
+            </VBox>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Button text="Update Password" onAction="#handleUpdatePassword" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+ 
+        <!-- Right Column: Preferences & Status Card -->
+        <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="⚙ Preferences &amp; Database State" styleClass="heading-2"/>
+            <Label text="Manage reminder configurations and verify network availability of CareLink services." styleClass="subheading"/>
+            
+            <VBox spacing="12.0" style="-fx-background-color: #F1F5F9; -fx-background-radius: 8px; -fx-padding: 16px;">
+                <Label text="DATABASE STATUS" style="-fx-font-size: 11px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label fx:id="dbStatusLabel" text="🟢 ONLINE" styleClass="badge-success" style="-fx-font-size: 14px;"/>
+                    <VBox spacing="2.0">
+                        <Label fx:id="dbHostLabel" text="Host: localhost" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="dbNameLabel" text="Schema: carelink" styleClass="subheading"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+ 
+            <VBox spacing="14.0">
+                <Label text="Notification Preferences" style="-fx-font-weight: bold;"/>
+                <CheckBox fx:id="medicinesAlertToggle" text="Enable visual alerts for scheduled medicine doses" selected="true"/>
+                <CheckBox fx:id="appointmentsAlertToggle" text="Enable 1-day advance warnings for checkups" selected="true"/>
+            </VBox>
+            
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="Save Preferences" onAction="#handleSavePreferences" styleClass="btn-success"/>
+        </VBox>
+        
+    </HBox>
+ 
+</VBox>
